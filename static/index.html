@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Public Robot Demo</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <div class="brand">
+          <span class="logo">R</span>
+          <div>
+            <h1>Public Robot Demo</h1>
+            <p class="tagline">轻量开源机器人演示 · 零第三方依赖 · 不收集个人数据</p>
+          </div>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="badge" id="quota-badge">额度加载中</span>
+        <span class="badge badge-soft">内存限流</span>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs" aria-label="功能切换">
+      <button class="tab active" data-tab="chat" type="button">对话</button>
+      <button class="tab" data-tab="weather" type="button">天气</button>
+      <button class="tab" data-tab="holidays" type="button">节假日日历</button>
+      <button class="tab" data-tab="translate" type="button">翻译</button>
+    </nav>
+
+    <main>
+      <!-- Chat -->
+      <section class="panel active" id="panel-chat">
+        <div class="card chat-card">
+          <div class="card-head">
+            <h2>对话助手</h2>
+            <span class="mode-pill" id="chat-mode">占位模式</span>
+          </div>
+          <div class="chat-log" id="chat-log" aria-live="polite">
+            <div class="msg msg-bot">
+              <div class="msg-meta">机器人</div>
+              <div class="bubble">你好！这是一个零依赖的公开演示。试着问点什么，或切换到天气、节假日、翻译功能。</div>
+            </div>
+          </div>
+          <div class="quick-row" id="chat-quick">
+            <button class="chip" type="button" data-text="介绍一下你能做什么">能做什么？</button>
+            <button class="chip" type="button" data-text="今天适合出门吗？">今天适合出门吗？</button>
+            <button class="chip" type="button" data-text="用一句话解释开源软件">解释开源软件</button>
+          </div>
+          <form class="input-row" id="chat-form">
+            <textarea id="chat-input" rows="2" maxlength="2000" placeholder="输入消息，Enter 发送，Shift+Enter 换行"></textarea>
+            <button class="btn" type="submit">发送</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Weather -->
+      <section class="panel" id="panel-weather">
+        <div class="card">
+          <div class="card-head">
+            <h2>实时天气</h2>
+            <a class="source-link" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">数据来源：Open-Meteo</a>
+          </div>
+          <form class="input-row" id="weather-form">
+            <input id="weather-city" type="text" maxlength="80" value="北京" placeholder="输入城市名，如 上海 / 东京">
+            <button class="btn" type="submit">查询</button>
+          </form>
+          <div class="quick-row" id="weather-quick">
+            <button class="chip" type="button" data-city="北京">北京</button>
+            <button class="chip" type="button" data-city="上海">上海</button>
+            <button class="chip" type="button" data-city="广州">广州</button>
+            <button class="chip" type="button" data-city="深圳">深圳</button>
+            <button class="chip" type="button" data-city="中国香港">中国香港</button>
+            <button class="chip" type="button" data-city="东京">东京</button>
+          </div>
+          <div id="weather-result" class="result-area">
+            <p class="hint">点击「查询」获取实时天气与未来 4 天预报。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Holidays -->
+      <section class="panel" id="panel-holidays">
+        <div class="card">
+          <div class="card-head">
+            <h2>节假日日历</h2>
+            <span class="source-link" id="holiday-source">数据源加载中</span>
+          </div>
+          <div class="controls-row">
+            <div class="segmented" id="holiday-region">
+              <button class="seg active" type="button" data-region="cn">中国大陆</button>
+              <button class="seg" type="button" data-region="hk">中国香港</button>
+            </div>
+            <label class="inline-field">年份
+              <select id="holiday-year"></select>
+            </label>
+            <button class="btn" id="holiday-load" type="button">加载日历</button>
+          </div>
+          <div id="holiday-notice" class="notice" hidden></div>
+          <div id="holiday-result" class="result-area">
+            <p class="hint">选择地区与年份以查看节假日分布。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Translate -->
+      <section class="panel" id="panel-translate">
+        <div class="card">
+          <div class="card-head">
+            <h2>文本翻译</h2>
+            <span class="mode-pill" id="translate-mode">占位模式</span>
+          </div>
+          <form id="translate-form">
+            <label class="field-label" for="translate-text">原文</label>
+            <textarea id="translate-text" rows="4" maxlength="2000" placeholder="输入要翻译的文字"></textarea>
+            <div class="controls-row">
+              <label class="inline-field">目标语言
+                <select id="translate-target">
+                  <option value="en">英语 (en)</option>
+                  <option value="zh">中文 (zh)</option>
+                  <option value="ja">日语 (ja)</option>
+                  <option value="ko">韩语 (ko)</option>
+                  <option value="fr">法语 (fr)</option>
+                  <option value="de">德语 (de)</option>
+                  <option value="es">西班牙语 (es)</option>
+                </select>
+              </label>
+              <button class="btn" type="submit">翻译</button>
+            </div>
+          </form>
+          <div class="quick-row" id="translate-quick">
+            <button class="chip" type="button" data-text="你好" data-target="en">你好 → 英语</button>
+            <button class="chip" type="button" data-text="hello" data-target="zh">hello → 中文</button>
+            <button class="chip" type="button" data-text="谢谢" data-target="ja">谢谢 → 日语</button>
+          </div>
+          <div id="translate-result" class="result-area">
+            <p class="hint">未配置模型 API 时，仅内置示例短语可给出示例译文，其余原文返回。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>隐私说明：所有请求仅在内存中按 IP 计数限流，不落盘、不记录个人数据。</span>
+      <span>节假日数据：<a href="https://timor.tech/api/holiday" target="_blank" rel="noopener noreferrer">timor.tech</a> ·
+        <a href="https://data.gov.hk/sc-data/dataset/hk-effo-statistic-cal" target="_blank" rel="noopener noreferrer">中国香港 1823 开放数据</a></span>
+    </footer>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

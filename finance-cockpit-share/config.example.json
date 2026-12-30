@@ -1,0 +1,9 @@
+{
+  "watchlist": [
+    {"symbol": "AAPL", "name": "Apple (example)", "cik": 320193, "company": "Apple Inc.", "market_cap_weight": null},
+    {"symbol": "MSFT", "name": "Microsoft (example)", "cik": 789019, "company": "Microsoft Corporation", "market_cap_weight": null}
+  ],
+  "valuation_threshold": 30,
+  "refresh_minutes": 30,
+  "timezone": "Asia/Hong_Kong"
+}
